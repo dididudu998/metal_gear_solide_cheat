@@ -1,0 +1,3 @@
+1.CE 里 File → Load 打开这份 _fixed.ct（先清掉之前载入的空表）。
+2.应能看到 -Enable-、God Mode、Infinite Ammo/Item Usage、No Reload、Player Current Health。
+3.游戏进到实际关卡后，勾 God Mode 即可

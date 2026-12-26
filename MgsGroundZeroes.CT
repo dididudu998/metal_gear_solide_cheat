@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="45">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>3</ID>
+      <Description>"Infinite Ammo"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>[ENABLE]
+
+
+aobscanmodule(ammocall,MgsGroundZeroes.exe,4C 8B DC 56 57 41 56 48 83 EC 60 49 C7 43 B8 FE FF FF FF 49 89 5B 18 48 8B 05)
+aobscanmodule(ammo,MgsGroundZeroes.exe,E8 4E EE FF FF 8B)
+alloc(newmem,$1000,ammo)
+
+registersymbol(ammocall)
+label(code)
+label(return)
+
+newmem:
+
+code:
+call ammocall
+mov [rax],3e7
+jmp return
+
+ammo:
+jmp newmem
+return:
+registersymbol(ammo)
+
+[DISABLE]
+ammo:
+call ammocall
+unregistersymbol(ammocall)
+unregistersymbol(ammo)
+dealloc(newmem)
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>
